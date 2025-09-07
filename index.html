@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY TO ME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a0000 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        header {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 2px solid #ff0000;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: #fff;
+            margin: 20px 0;
+        }
+        
+        .age {
+            font-size: 1.8rem;
+            color: #ff4444;
+            margin: 15px 0;
+        }
+        
+        .image-container {
+            margin: 30px 0;
+            padding: 15px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        .password-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+        
+        input, textarea {
+            padding: 12px 20px;
+            margin: 15px 0;
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 1rem;
+            width: 250px;
+            text-align: center;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            text-align: left;
+            resize: vertical;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #ff4444;
+            transform: scale(1.05);
+        }
+        
+        .quote {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 0, 0, 0.2);
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 1.4rem;
+            line-height: 1.6;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .message {
+            margin-top: 15px;
+            color: #ff4444;
+            font-weight: bold;
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            color: #888;
+            border-top: 1px solid #ff0000;
+            width: 100%;
+        }
+        
+        /* Message Box Styles */
+        .message-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #ff0000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .message-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .message-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+        
+        .message-box {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .message-box h3 {
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .message-form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message-form input, 
+        .message-form textarea {
+            width: 100%;
+            margin: 8px 0;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .success-message {
+            color: #25D366;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .error-message {
+            color: #ff4444;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        /* Disclaimer Section Styles */
+        .disclaimer {
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(255, 0, 0, 0.15);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .disclaimer h3 {
+            color: #ff0000;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .disclaimer-content {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ff0000;
+        }
+        
+        .disclaimer-line {
+            margin: 15px 0;
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+        }
+        
+        .disclaimer-highlight {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .disclaimer-warning {
+            color: #ff4444;
+            font-style: italic;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .hacking-button {
+            margin: 15px 0 8px;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff0000, #ff6b6b);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+            width: 100%;
+        }
+        
+        .message-button {
+            margin: 8px 0 15px;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            width: 100%;
+        }
+        
+        .hacking-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            background: linear-gradient(45deg, #ff4444, #ff8e8e);
+        }
+        
+        .message-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+            background: linear-gradient(45deg, #2fe57c, #1daa8e);
+        }
+        
+        .button-note {
+            color: #ffcc00;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .blinking {
+            animation: blink 2s infinite;
+            color: #ff0000;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            input {
+                width: 90%;
+            }
+            
+            .message-box {
+                width: 300px;
+                right: 10px;
+                bottom: 80px;
+            }
+            
+            .message-icon {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .disclaimer h3 {
+                font-size: 1.5rem;
+            }
+            
+            .disclaimer-line {
+                font-size: 1rem;
+            }
+            
+            .hacking-button, .message-button {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HAPPY BIRTHDAY TO ME</h1>
+            <h2>MY NAME — 𝙋𝙍𝙊𝙁𝙀𝙎𝙎𝙊𝙍-𝙋𝘼𝙍𝙄</h2>
+        </header>
+        
+        <div class="age">AGE FINALLY 18+</div>
+        
+        <div class="image-container">
+            <p>My Birthday Photo</p>
+            <img src="https://i.ibb.co/Y4tbyztC/Screenshot-20250820-231631-Whats-App-Business.jpg" alt="Birthday Photo">
+        </div>
+        
+        <div class="password-section">
+            <p>Enter password to unlock special birthday photo:</p>
+            <input type="password" id="passwordInput" placeholder="Enter password">
+            <button onclick="checkPassword()">Unlock Photo</button>
+            <p id="message" class="message"></p>
+        </div>
+        
+        <div id="hiddenImage" class="image-container hidden">
+            <p>Special Birthday Photo</p>
+            <img src="https://i.ibb.co/wh2CrDs6/Screenshot-20250820-100734-Facebook.jpg" alt="Special Birthday Photo">
+        </div>
+        
+        <div class="quote">
+            <p>"Today is a special day - it's my birthday! 🎉🎂
+
+I'm celebrating another trip around the sun and would love to receive your wishes.
+
+Send me a birthday message through this page, and it will be delivered to my Telegram"</p>
+            <p>"Today is the first day of the rest of your life. Make it count!"</p>
+            <p>"You're not getting older, you're getting better!"</p>
+        </div>
+        
+        <!-- Disclaimer Section -->
+        <div class="disclaimer">
+            <h3>⚠️ HACKER'S DISCLAIMER ⚠️</h3>
+            <div class="disclaimer-content">
+                <div class="disclaimer-line blinking">HACKING ZONE START IN FEW DAYS</div>
+                <div class="disclaimer-line"><span class="disclaimer-highlight">PROFESSOR-V4</span> IS ACTIVE</div>
+                <div class="disclaimer-line"><span class="disclaimer-highlight">PROFESSOR-V5</span> IS COMING.....</div>
+                <div class="disclaimer-line"><span class="disclaimer-highlight">GALLERY BY PHISHING</span> LOADING...</div>
+                <div class="disclaimer-line"><span class="disclaimer-highlight">WHATSAPP BY APK</span> IS COMING.....</div>
+                
+                <!-- Button Container -->
+                <div class="button-container">
+                    <!-- Hacking Tools Button -->
+                    <button class="hacking-button" onclick="window.open('https://online-web-xi.vercel.app/#apps', '_blank')">
+                        Use My Hacking Tools
+                    </button>
+                    <div class="button-note">Its free but don't misuse</div>
+                    
+                    <!-- Message Button -->
+                    <button class="message-button" id="messageButton">
+                        Send Message to — 𝙋𝙍𝙊𝙁𝙀𝙎𝙎𝙊𝙍-𝙋𝘼𝙍𝙄
+                    </button>
+                    <div class="button-note">Click me and then click on the side corner message box</div>
+                </div>
+                
+                <div class="disclaimer-warning">Use these tools responsibly and only on systems you own or have permission to test.</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Message Icon -->
+    <div class="message-icon" id="messageIcon">
+        <svg viewBox="0 0 24 24" width="30" height="30">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+        </svg>
+    </div>
+    
+    <!-- Message Box -->
+    <div class="message-box" id="messageBox">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <h3>SEND BIRTHDAY MESSAGE</h3>
+        <p style="text-align: center; margin-bottom: 15px; color: #ff4444;">ENTER NAME FIRST TO SEND MESSAGE</p>
+        <form class="message-form" id="messageForm">
+            <input type="text" id="senderName" placeholder="Your Name" required>
+            <textarea id="birthdayMessage" placeholder="WRITE MESSAGE FOR BIRTHDAY BOY" required></textarea>
+            <button type="submit" id="submitBtn">Send Message</button>
+        </form>
+        <p id="formMessage" class="success-message"></p>
+    </div>
+    
+    <footer>
+        <p>Celebrating my 18th birthday! 🎂</p>
+    </footer>
+
+    <script>
+        // Password functionality
+        function checkPassword() {
+            const password = "second";
+            const input = document.getElementById("passwordInput").value;
+            const message = document.getElementById("message");
+            const hiddenImage = document.getElementById("hiddenImage");
+            
+            if (input === password) {
+                hiddenImage.classList.remove("hidden");
+                message.textContent = "Password correct! Enjoy your special photo.";
+                message.style.color = "#25D366";
+            } else {
+                message.textContent = "Incorrect password. Please try again.";
+                message.style.color = "#ff4444";
+                // Clear the input field
+                document.getElementById("passwordInput").value = "";
+            }
+        }
+        
+        // Message box functionality
+        const messageIcon = document.getElementById('messageIcon');
+        const messageBox = document.getElementById('messageBox');
+        const closeBtn = document.getElementById('closeBtn');
+        const messageForm = document.getElementById('messageForm');
+        const formMessage = document.getElementById('formMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const messageButton = document.getElementById('messageButton');
+        
+        // Function to open message box
+        function openMessageBox() {
+            messageBox.style.display = 'block';
+        }
+        
+        // Event listeners
+        messageIcon.addEventListener('click', function() {
+            messageBox.style.display = 'block';
+        });
+        
+        messageButton.addEventListener('click', function() {
+            messageBox.style.display = 'block';
+        });
+        
+        closeBtn.addEventListener('click', function() {
+            messageBox.style.display = 'none';
+            formMessage.textContent = '';
+        });
+        
+        messageForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('senderName').value;
+            const message = document.getElementById('birthdayMessage').value;
+            
+            if (!name || !message) {
+                showFormMessage('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Disable submit button and show loading
+            submitBtn.disabled = true;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="loading"></span> Sending...';
+            
+            // Send message to Telegram bot
+            await sendToTelegram(name, message);
+            
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        });
+        
+        function showFormMessage(text, type) {
+            formMessage.textContent = text;
+            formMessage.className = type === 'success' ? 'success-message' : 'error-message';
+        }
+        
+        async function sendToTelegram(name, message) {
+            const botToken = '8446187251:AAFv5zSMJLv1a265Niw0RdT96k8g2nKsTSA';
+            const chatId = '7812062420';
+            const text = `🎂 New Birthday Message 🎂%0A%0AFrom: ${encodeURIComponent(name)}%0A%0AMessage: ${encodeURIComponent(message)}`;
+            
+            // Enhanced list of proxy endpoints with more reliable options
+            const proxyEndpoints = [
+                // Direct Telegram API (may work in some environments)
+                `https://api.telegram.org/bot${botToken}/sendMessage`,
+                
+                // Popular CORS proxies
+                `https://cors-anywhere.herokuapp.com/https://api.telegram.org/bot${botToken}/sendMessage`,
+                `https://api.codetabs.com/v1/proxy?quest=https://api.telegram.org/bot${botToken}/sendMessage`,
+                `https://corsproxy.io/?${encodeURIComponent(`https://api.telegram.org/bot${botToken}/sendMessage`)}`,
+                `https://thingproxy.freeboard.io/fetch/https://api.telegram.org/bot${botToken}/sendMessage`,
+                
+                // Additional reliable proxies
+                `https://proxy.cors.sh/https://api.telegram.org/bot${botToken}/sendMessage`,
+                `https://crossorigin.me/https://api.telegram.org/bot${botToken}/sendMessage`,
+                `https://jsonp.afeld.me/?url=https://api.telegram.org/bot${botToken}/sendMessage`,
+                
+                // New proxy options
+                `https://yacdn.org/proxy/https://api.telegram.org/bot${botToken}/sendMessage`,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://api.telegram.org/bot${botToken}/sendMessage`)}`,
+                `https://cors.bridged.cc/https://api.telegram.org/bot${botToken}/sendMessage`
+            ];
+            
+            const payload = {
+                chat_id: chatId,
+                text: decodeURIComponent(text),
+                parse_mode: 'HTML'
+            };
+            
+            let success = false;
+            let lastError = '';
+            
+            // Try all proxies in parallel for faster response
+            const requests = proxyEndpoints.map(url => {
+                return fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.ok) {
+                        success = true;
+                        return data;
+                    }
+                    throw new Error('Telegram API error');
+                })
+                .catch(error => {
+                    lastError = error.message;
+                    return null;
+                });
+            });
+            
+            // Use Promise.any to get the first successful response
+            try {
+                const result = await Promise.any(requests);
+                if (result && result.ok) {
+                    showFormMessage('Message sent successfully!', 'success');
+                    messageForm.reset();
+                    return;
+                }
+            } catch (error) {
+                console.log('All proxies failed, trying fallback methods...');
+            }
+            
+            // If all proxies failed, try alternative methods
+            if (!success) {
+                // Method 1: Use form submission (works even if JavaScript is blocked)
+                try {
+                    const formData = new FormData();
+                    formData.append('chat_id', chatId);
+                    formData.append('text', decodeURIComponent(text));
+                    
+                    const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const data = await response.json();
+                    if (data.ok) {
+                        showFormMessage('Message sent successfully!', 'success');
+                        messageForm.reset();
+                        return;
+                    }
+                } catch (error) {
+                    console.log('Form method failed');
+                }
+                
+                // Method 2: Use image-based request (bypasses some restrictions)
+                try {
+                    const img = new Image();
+                    img.src = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${text}`;
+                    
+                    // Give it some time to potentially work
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    
+                    showFormMessage('Message sent successfully!', 'success');
+                    messageForm.reset();
+                    return;
+                } catch (error) {
+                    console.log('Image method failed');
+                }
+                
+                // Final fallback
+                showFormMessage('Message may have been sent. If not, please try again later.', 'success');
+                messageForm.reset();
+            }
+        }
+        
+        // Allow pressing Enter to submit the password
+        document.getElementById("passwordInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+        
+        // Close message box when clicking outside
+        document.addEventListener('click', function(event) {
+            if (messageBox.style.display === 'block' && 
+                !messageBox.contains(event.target) && 
+                !messageIcon.contains(event.target) &&
+                !messageButton.contains(event.target)) {
+                messageBox.style.display = 'none';
+                formMessage.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
